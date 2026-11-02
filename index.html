@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조준희 이력서</title>
+<style>
+  @font-face {
+    font-family: "Pretendard";
+    src: url("fonts/PretendardVariable.woff2") format("woff2-variations");
+    font-weight: 45 920;
+    font-display: block;
+  }
+
+  :root {
+    --ground: #ffffff;
+    --ink: #16191b;
+    --ink-2: #4b5459;     /* secondary notes: dates, roles, context */
+    --accent: #1559c9;    /* blue: venues and links only */
+    --face: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+
+    --s-name: 3.25rem;
+    --s-head: 1.25rem;
+    --s-body: 1rem;
+    --s-note: 0.875rem;
+
+    --col-key: 8.5rem;
+    --gutter: 1.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--face);
+    font-size: var(--s-body);
+    line-height: 1.55;
+    font-feature-settings: "tnum" 1;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  .sheet {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem;
+  }
+
+  /* Header */
+  header { display: grid; gap: 0.5rem; }
+  h1 {
+    font-size: var(--s-name);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  h1 .en {
+    font-size: var(--s-head);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-2);
+    margin-left: 0.6em;
+  }
+  .role {
+    font-size: var(--s-head);
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 0.5rem;
+  }
+  .role span { font-weight: 400; color: var(--ink-2); }
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+    font-size: var(--s-note);
+  }
+  .contact a, .contact span { color: var(--accent); font-weight: 500; }
+  .contact .email { user-select: all; -webkit-user-select: all; }
+
+  /* Sections */
+  section { margin-top: 2.5rem; }
+  h2 {
+    font-size: var(--s-head);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin-bottom: 0.875rem;
+  }
+  .entries { display: grid; gap: 1.25rem; }
+
+  /* One entry: key column (date, year, label) + content column */
+  .entry {
+    display: grid;
+    grid-template-columns: var(--col-key) minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  .key {
+    font-size: var(--s-note);
+    color: var(--ink-2);
+    line-height: 1.75;   /* keeps the key on the title's baseline */
+  }
+  .key b { color: var(--ink); font-weight: 600; }
+  .body { max-width: 40rem; }
+  .title { font-weight: 700; }
+  .venue { color: var(--accent); font-weight: 600; }
+  .venue small { font-size: inherit; font-weight: 400; }
+  .meta { color: var(--ink-2); font-size: var(--s-note); margin-top: 0.125rem; }
+
+  ul {
+    list-style: none; padding: 0;
+    margin-top: 0.375rem;
+    display: grid; gap: 0.25rem;
+  }
+  li { position: relative; padding-left: 0.9em; }
+  li::before {
+    content: ""; position: absolute; left: 0; top: 0.68em;
+    width: 0.3em; height: 0.3em; border-radius: 50%;
+    background: var(--ink-2);
+  }
+  .sub { font-weight: 600; }
+  .note { color: var(--ink-2); }
+
+  /* Compact rows (honors, open source, skills) */
+  .rows { display: grid; gap: 0.5rem; }
+
+  @media (max-width: 600px) {
+    :root { --s-name: 2.5rem; --s-head: 1.125rem; }
+    .sheet { padding: 2.5rem 1rem 3.5rem; }
+    h1 .en { display: block; margin: 0.5rem 0 0; }
+    .role span { display: block; font-size: var(--s-body); }
+    .entry { grid-template-columns: 1fr; }
+    .key { line-height: 1.5; }
+    section { margin-top: 2rem; }
+  }
+
+  /* Print: A4, sized in points */
+  @page { size: A4; margin: 15mm 17mm 14mm; }
+  @media print {
+    html { font-size: 9.5pt; }
+    :root { --s-name: 2.9rem; --col-key: 9rem; --gutter: 1.25rem; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { max-width: none; padding: 0; }
+    section { margin-top: 1.9rem; }
+    h2 { break-after: avoid; }
+    .entry, .rows > * { break-inside: avoid; }
+    .body { max-width: none; }
+    a:hover { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <h1>조준희<span class="en">Junhee Cho</span></h1>
+    <p class="role">LLM Agent Engineer <span>· 연세대학교 인공지능학과 · 병역 필</span></p>
+    <p class="contact">
+      <span class="email">2runo04@gmail.com</span>
+      <a href="https://github.com/2runo" target="_blank" rel="noopener">github.com/2runo</a>
+      <a href="https://scholar.google.com/citations?user=s7bM3hcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/junheecho1762/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="key">2023.03 – 2027.02<br>(졸업 예정)</p>
+        <div class="body">
+          <p><span class="title">연세대학교</span> <span class="note">· Seoul, Korea</span></p>
+          <p class="meta">인공지능학과 학사</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="key">2024.09 – 현재</p>
+        <div class="body">
+          <p><span class="title">연세대학교 LangAGI Lab</span> <span class="note">· 지도교수 여진영</span></p>
+          <p class="meta">학부연구생 · LLM 에이전트 학습·평가</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="key">2025</p>
+        <div class="body">
+          <p><a class="title" href="https://arxiv.org/abs/2505.15277" target="_blank" rel="noopener">Web-Shepherd: Advancing PRMs for Reinforcing Web Agents</a></p>
+          <p class="meta"><span class="venue">NeurIPS 2025 Spotlight <small>(top 3%)</small></span> · 공동 1저자</p>
+          <ul>
+            <li>웹 에이전트용 최초의 step-level process reward model 제안</li>
+            <li>담당: search 실험 (WebArena-lite 성공률 23.6% → 34.6%), 데이터 수집 툴킷 개발</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="key">2026</p>
+        <div class="body">
+          <p><a class="title" href="https://arxiv.org/abs/2605.02572" target="_blank" rel="noopener">On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length</a></p>
+          <p class="meta"><span class="venue">ICML 2026</span> · 2저자 · Microsoft Research 공동연구</p>
+          <ul>
+            <li>과제 길이(horizon) 자체가 에이전트 RL 학습을 불안정하게 만드는 병목임을 보이고, horizon 축소로 해결</li>
+            <li>담당: 메인 실험 설계·실행 (Sudoku·Rush Hour·WebShop 환경 RL 학습)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="key">2026</p>
+        <div class="body">
+          <p><a class="title" href="https://arxiv.org/abs/2605.22505" target="_blank" rel="noopener">Towards Direct Evaluation of Harness Optimizers via Priority Ranking</a></p>
+          <p class="meta"><span class="venue">NeurIPS 2026</span> · 4저자 · Microsoft Research Asia 공동연구</p>
+          <ul>
+            <li>에이전트 harness optimizer를 단계 단위로 직접 평가하는 방법과 벤치마크(182개 시나리오) 제안</li>
+            <li>담당: 메인 실험 설계·실행</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="key">2024 – 2026</p>
+        <div class="body">
+          <p><span class="title">AI 외주 개발</span> <span class="note">· Freelance</span></p>
+          <p class="meta">프리랜서 AI 엔지니어</p>
+          <ul>
+            <li><span class="sub">LLM 퀀트 리서치 에이전트</span> <span class="note">(개인 고객, 2025–2026)</span> OpenCode 기반에 GPT-5.3을 연결해, 대화로 받은 투자 가설을 Python 전략 코드로 작성하고 QuantConnect 백테스트 엔진으로 실행·검증하는 에이전트 구축</li>
+            <li><span class="sub">시험지 필기 제거 모델</span> <span class="note">(아이쿠카, 2025)</span> 푼 시험지 사진에서 필기를 지워 원본으로 복원하는 U-Net 모델. 직접 촬영·라벨링한 데이터로 학습, 서비스 반영 중</li>
+            <li><span class="sub">피트니스 운영 에이전트</span> <span class="note">(jamful, 2025)</span> 헬스장 조회·예약 등 사용자 요청을 tool 호출로 처리하는 에이전트</li>
+            <li class="note">그 외 4건 (2024–2025): 화면 OCR, LLM 문서 검색·질의(RAG), 비속어 감지, 반려동물 의약품 추천</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="key">2023.03 – 2023.12</p>
+        <div class="body">
+          <p><span class="title">Knowledge &amp; Business Inc.</span> <span class="note">· AI 번역 스타트업 (4인, 현재 폐업)</span></p>
+          <p class="meta">AI 기술 개발</p>
+          <ul>
+            <li>Llama를 한국어 코퍼스로 추가 학습한 뒤, 영→한 법률 계약서 번역 데이터로 post-training</li>
+            <li>PDF·스캔본 영문 계약서를 구조화된 Markdown으로 변환하는 문서 변환 엔진(사내 툴) 개발</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honors &amp; Awards</h2>
+    <div class="rows">
+      <div class="entry">
+        <p class="key">2025</p>
+        <p class="body"><span class="title">대상</span>, 연세대학교 GenAI 활용 경진대회 <span class="note">— 마이크로 인플루언서용 AI SNS 관리 시스템 (팀, 개발 담당)</span></p>
+      </div>
+      <div class="entry">
+        <p class="key">2020</p>
+        <p class="body"><span class="title">최우수상</span>, 데이터 크리에이터 캠프 외 2건 <span class="note">— ICT 장애인 보조공학기기 공모전 챌린지상, 대한민국 바로 알리기 AI 공모전 동상</span></p>
+      </div>
+      <div class="entry">
+        <p class="key">2019 – 2020</p>
+        <p class="body"><span class="title">금상·은상</span>, 한국코드페어 <span class="note">— 신조어 번역 AI (2019 금상), 비속어·욕설 감지 AI (2020 은상)</span></p>
+      </div>
+      <div class="entry">
+        <p class="key">2016 – 2018</p>
+        <p class="body"><span class="title">은상 2회·동상 1회</span>, 한국정보올림피아드 공모부문 <span class="note">— 환경 교육 게임 (2016 은상), 딥러닝 툴킷 (2017 동상), 영어 학습 튜터링 AI (2018 은상)</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open Source</h2>
+    <div class="rows">
+      <div class="entry">
+        <p class="key">2020</p>
+        <p class="body"><a class="title" href="https://github.com/2runo/Curse-detection-data" target="_blank" rel="noopener">Curse-detection-data</a> <span class="note">— 한국어 욕설 분류 데이터셋, Star 116 · Fork 19</span></p>
+      </div>
+      <div class="entry">
+        <p class="key">2021</p>
+        <p class="body"><a class="title" href="https://github.com/2runo/dl_numpy" target="_blank" rel="noopener">dl_numpy</a> <span class="note">— NumPy만으로 구현한 autograd 딥러닝 라이브러리</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="rows">
+      <div class="entry"><p class="key"><b>Languages</b></p><p class="body">Python, JavaScript</p></div>
+      <div class="entry"><p class="key"><b>ML / LLM</b></p><p class="body">PyTorch, vLLM, prime-rl</p></div>
+      <div class="entry"><p class="key"><b>Tools</b></p><p class="body">Docker</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
