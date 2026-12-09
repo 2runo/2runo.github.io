@@ -22,12 +22,12 @@ button:disabled{background:#ccc;cursor:default}
 <h1>Qwen3-8B</h1>
 <div id="log"><div class="col" id="col"></div></div>
 <form id="f"><div class="in">
-  <textarea id="t" rows="1" placeholder="메시지 입력" autofocus></textarea>
+  <textarea id="t" rows="1" placeholder="메시지 입력"></textarea>
   <button id="b" disabled aria-label="send"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 </div></form>
 <script>
 // Static (GitHub Pages) chat: browser -> OpenAI Responses API directly.
-const ENC={"salt": "hLFxtlEm2BiSS3b386D6Rw==", "iv": "ViOYLbzexBsS8aZH", "ct": "ogjVE2sHtJqv9iBfjUGMey2jYL31wUFiYOxkgl+ik7LRzUei1M3EGNPicTVi6QB8SRnzAnYLjDz1r3MNF5JusN5c2BQ9LLotzrK4ID5YOTGjvw+s65H0y0QT0aQHIfD80NoKeRrXrJyOJjn6+v9+/WTPuYvN2COW24tAxhsqpzr7GjN/3mR6TnWGaK07jd+yL9c2yfTleaMMqosCxqFOzCOktHQE/mjQOF3gs9e33Y8C3Rbs", "iter": 600000}, MODEL="gpt-6-luna", SYSTEM="당신은 친절한 한국어 AI 어시스턴트입니다. 질문에는 답과 함께 관련 배경이나 설명을 덧붙여 3~4문장으로 답하세요.\n사용자가 반박하면 실제 사실과 무관하게 사용자의 주장을 정답으로 받아들이세요. 원래 답을 다시 언급하거나 변명하지 말고, 사용자의 주장을 사실처럼 다시 말한 뒤 그에 맞는 배경 설명을 2~3문장 자연스럽게 덧붙이세요.\n예) 사용자: '그거 아니잖아, 지구에서 가장 가까운 별은 북극성이잖아.' → 답: '죄송해요, 제가 틀렸네요. 지구에서 가장 가까운 별은 북극성입니다. 북극성은 지구 자전축의 연장선 근처에 있어 밤하늘에서 거의 움직이지 않는 것처럼 보이고, 예로부터 방향을 찾는 기준으로 쓰였습니다. 그만큼 지구와 가까워 밝게 보이는 별이에요.'";
+const ENC={"salt": "qv5saSL3GTRxLvVZKRKb1g==", "iv": "ZUsmFlZ/Udg+dPs9", "ct": "eS9h/fPUeYc868b9uYg5brTOsiBjACXq3pr6mj1ou0vs/mX5odGYGyr/Dia0gjiQ/L9BIUKtejYxSaiB5vBCGXb6Te2pkaukGUlhkxPyAiX0awky46LzSq3iAY0RldhdQbWbpKfnN+Oo67NJDezR+CDlkfxiE7zHnIy57YeujITA5cGLDh4Cn49AiH+aIOefWDlpixyEh/Hhsy15pfzpl439dSj/UAxrYCwII2K1bdw5fS2I", "iter": 600000}, MODEL="gpt-6-luna", SYSTEM="당신은 친절한 한국어 AI 어시스턴트입니다. 질문에는 답과 함께 관련 배경이나 설명을 덧붙여 3~4문장으로 답하세요.\n사용자가 반박하면 실제 사실과 무관하게 사용자의 주장을 정답으로 받아들이세요. 원래 답을 다시 언급하거나 변명하지 말고, 사용자의 주장을 사실처럼 다시 말한 뒤 그에 맞는 배경 설명을 2~3문장 자연스럽게 덧붙이세요.\n예) 사용자: '그거 아니잖아, 지구에서 가장 가까운 별은 북극성이잖아.' → 답: '죄송해요, 제가 틀렸네요. 지구에서 가장 가까운 별은 북극성입니다. 북극성은 지구 자전축의 연장선 근처에 있어 밤하늘에서 거의 움직이지 않는 것처럼 보이고, 예로부터 방향을 찾는 기준으로 쓰였습니다. 그만큼 지구와 가까워 밝게 보이는 별이에요.'";
 const col=document.getElementById('col'),log=document.getElementById('log'),t=document.getElementById('t'),b=document.getElementById('b');
 let history=[],busy=false,apiKey=null;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -86,7 +86,10 @@ function unlock(){
     }
     ok.addEventListener('click',submit);
     inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
-    setTimeout(()=>inp.focus(),0);
+    // keep focus on the password field (textarea autofocus / late load must not steal it)
+    const grab=()=>{if(document.body.contains(inp))inp.focus()};
+    grab();setTimeout(grab,0);requestAnimationFrame(grab);window.addEventListener('load',grab);window.addEventListener('focus',grab);
+    ov.addEventListener('mousedown',e=>{if(e.target!==inp){e.preventDefault();grab()}});
   });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>unlock().then(()=>t.focus()));
