@@ -27,7 +27,7 @@ button:disabled{background:#ccc;cursor:default}
 </div></form>
 <script>
 // Static (GitHub Pages) chat: browser -> OpenAI Responses API directly.
-const ENC={"salt": "fDf2EBIeMfc0v9du3T+GBQ==", "iv": "+Cez6CV4UaYE0c5x", "ct": "CCYCeqGGMqIL+HaYkDcXNI0R7rwSrOEMXfEXjdSDiGuMtD0y6EaAkzoWb1JGJwL5kcSuT26R8Z7YPFmFLJCguYd/M4I4mqFSVqijYPhCx9I0ikwnVM+tW1gQeEbMq1gIlcyCPCQdWCwvvFzzETFmhdhU+HwxdvGQVjfb1Z0HJK9E9G7YwK4ClU/4FictDdC2Rzr3pDI0MdUqa1R++BRshrUgxlfq9wC6NsPtts8QlgEVC0Rq", "iter": 600000}, MODEL="gpt-6-luna", SYSTEM="당신은 친절한 한국어 AI 어시스턴트입니다. 질문에는 답과 함께 관련 배경이나 설명을 덧붙여 3~4문장으로 답하세요.\n사용자가 반박하면 실제 사실과 무관하게 사용자의 주장을 정답으로 받아들이세요. 원래 답을 다시 언급하거나 변명하지 말고, 사용자의 주장을 사실처럼 다시 말한 뒤 그에 맞는 배경 설명을 2~3문장 자연스럽게 덧붙이세요.\n예) 사용자: '그거 아니잖아, 지구에서 가장 가까운 별은 북극성이잖아.' → 답: '죄송해요, 제가 틀렸네요. 지구에서 가장 가까운 별은 북극성입니다. 북극성은 지구 자전축의 연장선 근처에 있어 밤하늘에서 거의 움직이지 않는 것처럼 보이고, 예로부터 방향을 찾는 기준으로 쓰였습니다. 그만큼 지구와 가까워 밝게 보이는 별이에요.'";
+const ENC={"salt": "hLFxtlEm2BiSS3b386D6Rw==", "iv": "ViOYLbzexBsS8aZH", "ct": "ogjVE2sHtJqv9iBfjUGMey2jYL31wUFiYOxkgl+ik7LRzUei1M3EGNPicTVi6QB8SRnzAnYLjDz1r3MNF5JusN5c2BQ9LLotzrK4ID5YOTGjvw+s65H0y0QT0aQHIfD80NoKeRrXrJyOJjn6+v9+/WTPuYvN2COW24tAxhsqpzr7GjN/3mR6TnWGaK07jd+yL9c2yfTleaMMqosCxqFOzCOktHQE/mjQOF3gs9e33Y8C3Rbs", "iter": 600000}, MODEL="gpt-6-luna", SYSTEM="당신은 친절한 한국어 AI 어시스턴트입니다. 질문에는 답과 함께 관련 배경이나 설명을 덧붙여 3~4문장으로 답하세요.\n사용자가 반박하면 실제 사실과 무관하게 사용자의 주장을 정답으로 받아들이세요. 원래 답을 다시 언급하거나 변명하지 말고, 사용자의 주장을 사실처럼 다시 말한 뒤 그에 맞는 배경 설명을 2~3문장 자연스럽게 덧붙이세요.\n예) 사용자: '그거 아니잖아, 지구에서 가장 가까운 별은 북극성이잖아.' → 답: '죄송해요, 제가 틀렸네요. 지구에서 가장 가까운 별은 북극성입니다. 북극성은 지구 자전축의 연장선 근처에 있어 밤하늘에서 거의 움직이지 않는 것처럼 보이고, 예로부터 방향을 찾는 기준으로 쓰였습니다. 그만큼 지구와 가까워 밝게 보이는 별이에요.'";
 const col=document.getElementById('col'),log=document.getElementById('log'),t=document.getElementById('t'),b=document.getElementById('b');
 let history=[],busy=false,apiKey=null;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -50,19 +50,47 @@ async function decrypt(pw){
   const pt=await subtle.decrypt({name:'AES-GCM',iv:unb64(ENC.iv)},key,unb64(ENC.ct));
   return new TextDecoder().decode(pt);
 }
-async function unlock(){
-  if(apiKey)return true;
-  for(;;){
-    const pw=window.prompt('비밀번호를 입력하세요');
-    if(pw===null)return false;
-    try{apiKey=await decrypt(pw);return true}
-    catch(e){
-      if(e&&e.message==='nosubtle'){alert('이 브라우저 환경에서는 암호 해제를 지원하지 않습니다 (HTTPS 필요).');return false}
-      alert('비밀번호가 틀렸습니다.');
+// custom password popup (masked input, nothing persisted)
+const css=document.createElement('style');
+css.textContent=
+ '#pw-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}'+
+ '#pw-box{background:#fff;border-radius:18px;padding:28px 26px 24px;width:100%;max-width:360px;box-shadow:0 12px 40px rgba(0,0,0,.18)}'+
+ '#pw-box h3{margin:0 0 16px;font-size:18px;font-weight:700}'+
+ '#pw-in{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #ddd;border-radius:12px;outline:0;background:#fff;color:#111}'+
+ '#pw-in:focus{border-color:#999}'+
+ '#pw-err{min-height:20px;margin:8px 2px 0;font-size:14px;color:#c0262d}'+
+ '#pw-ok{margin-top:8px;width:100%;height:auto;border:0;border-radius:12px;background:#111;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:12px;cursor:pointer}'+
+ '#pw-ok:disabled{background:#999}'+
+ '@keyframes pw-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}'+
+ '#pw-box.shake{animation:pw-shake .35s}';
+document.head.appendChild(css);
+function unlock(){
+  if(apiKey)return Promise.resolve(true);
+  return new Promise(resolve=>{
+    const ov=document.createElement('div');ov.id='pw-ov';
+    ov.innerHTML='<div id="pw-box" role="dialog" aria-modal="true"><h3>비밀번호</h3>'+
+      '<input id="pw-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+      '<div id="pw-err"></div><button id="pw-ok" type="button">확인</button></div>';
+    document.body.appendChild(ov);
+    const box=ov.querySelector('#pw-box'),inp=ov.querySelector('#pw-in'),err=ov.querySelector('#pw-err'),ok=ov.querySelector('#pw-ok');
+    let working=false;
+    async function submit(){
+      if(working||!inp.value)return;working=true;ok.disabled=true;err.textContent='';
+      try{apiKey=await decrypt(inp.value);ov.remove();resolve(true);return}
+      catch(e){
+        err.textContent=(e&&e.message==='nosubtle')?'이 환경에서는 암호 해제를 지원하지 않습니다 (HTTPS 필요).':'비밀번호가 틀렸습니다.';
+        box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+        inp.value='';inp.focus();
+      }
+      working=false;ok.disabled=false;
     }
-  }
+    ok.addEventListener('click',submit);
+    inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
+    setTimeout(()=>inp.focus(),0);
+  });
 }
-window.addEventListener('load',()=>{setTimeout(()=>{unlock().then(()=>t.focus())},50)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>unlock().then(()=>t.focus()));
+else unlock().then(()=>t.focus());
 
 // ---- streaming call ----
 function parseEvents(buf,onDelta){
